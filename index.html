@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield | Stop Cyberbullying</title>
+
+<style>
+:root {
+    --purple: #7454c8;
+    --pink: #ff82aa;
+    --blue: #67b9ee;
+    --yellow: #ffdc70;
+    --mint: #75dfc1;
+    --dark: #30284b;
+    --light: #f8f5ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 3px 15px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--purple);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    margin: 5px 9px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--pink);
+}
+
+/* HERO SECTION */
+
+.hero {
+    padding: 85px 8%;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #d9caff,
+        #bcecff,
+        #ffe0eb
+    );
+}
+
+.hero .emoji {
+    font-size: 65px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    color: #51349d;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 650px;
+    margin: 15px auto 25px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #51349d;
+    transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 8%;
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    color: var(--purple);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    color: #686078;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: .3s;
+    border-bottom: 5px solid var(--blue);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card:nth-child(2) {
+    border-color: var(--pink);
+}
+
+.card:nth-child(3) {
+    border-color: var(--yellow);
+}
+
+.card:nth-child(4) {
+    border-color: var(--mint);
+}
+
+.card .icon {
+    font-size: 40px;
+}
+
+.card h3 {
+    color: var(--purple);
+    margin: 10px 0;
+}
+
+/* STATISTICS */
+
+.stats {
+    background: #e8e0ff;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.stat-card h3 {
+    font-size: 43px;
+    color: #ed70a1;
+}
+
+.stat-card p {
+    font-size: 15px;
+}
+
+/* EXAMPLES */
+
+.examples {
+    background: #fff2f6;
+}
+
+.example {
+    background: white;
+    padding: 20px;
+    margin: 12px auto;
+    max-width: 750px;
+    border-radius: 15px;
+    border-left: 6px solid var(--pink);
+}
+
+.example strong {
+    color: #c34d7b;
+}
+
+/* SAFETY TIPS */
+
+.tips {
+    background: #e4f8f3;
+}
+
+.tip {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.tip h3 {
+    color: #319b80;
+}
+
+/* KINDNESS SECTION */
+
+.kindness {
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #ffdf88,
+        #ffb9d1
+    );
+    padding: 65px 10%;
+}
+
+.kindness h2 {
+    font-size: 35px;
+    color: #69408e;
+}
+
+.kindness p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 15px auto;
+}
+
+/* SHARE EXPERIENCE */
+
+.share {
+    background: #f0eaff;
+}
+
+.form-box {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #d8cafa;
+    border-radius: 12px;
+    font: inherit;
+    color: var(--dark);
+}
+
+.form-box textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.form-box button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.form-box button:hover {
+    background: #51349d;
+}
+
+.privacy {
+    background: #fff5d8;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 15px;
+    color: #268768;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #372c59;
+    color: white;
+}
+
+footer a {
+    color: #ffda87;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width: 600px) {
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+        margin: 4px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        🛡️ CyberShield
+    </div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#examples">Examples</a>
+        <a href="#tips">Stay Safe</a>
+        <a href="#share">Your Voice</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<header class="hero">
+
+    <div class="emoji">
+        🌈 💻 💗
+    </div>
+
+    <h1>
+        STOP CYBERBULLYING!
+    </h1>
+
+    <p>
+        Your words have power. Use them to spread kindness,
+        not hurt. Everyone deserves to feel safe, respected
+        and happy online!
+    </p>
+
+    <a href="#about" class="button">
+        Let's Learn Together! ✨
+    </a>
+
+</header>
+
+
+<!-- ABOUT CYBERBULLYING -->
+
+<section id="about">
+
+    <h2 class="section-title">
+        What Is Cyberbullying? 🤔
+    </h2>
+
+    <p class="subtitle">
+        Let's understand what it means and why it matters.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">📱</div>
+
+            <h3>Online Bullying</h3>
+
+            <p>
+                Cyberbullying is when someone uses the internet,
+                phones, games or messages to hurt, embarrass
+                or threaten another person.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">💬</div>
+
+            <h3>Mean Messages</h3>
+
+            <p>
+                Sending unkind messages or writing hurtful
+                comments about someone online.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📸</div>
+
+            <h3>Sharing Without Permission</h3>
+
+            <p>
+                Sharing someone's private photos or information
+                without their permission.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🚫</div>
+
+            <h3>Leaving Someone Out</h3>
+
+            <p>
+                Repeatedly excluding someone from online groups
+                or spreading rumours about them.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats" id="statistics">
+
+    <h2 class="section-title">
+        Did You Know? 📊
+    </h2>
+
+    <p class="subtitle">
+        These real-world statistics show why online kindness
+        and safety are so important.
+    </p>
+
+    <div class="cards">
+
+        <div class="stat-card">
+
+            <h3>1 in 6</h3>
+
+            <p>
+                School-aged adolescents surveyed in 44 countries
+                and regions reported experiencing cyberbullying.
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>1 in 3</h3>
+
+            <p>
+                Young people in a UNICEF poll across 30 countries
+                said they had experienced online bullying.
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>1 in 5</h3>
+
+            <p>
+                Young people in that UNICEF poll said they had
+                skipped school because of cyberbullying
+                and violence.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top:25px; font-size:13px;">
+
+        Sources: WHO/Europe, 2024 (adolescents aged 11, 13 and 15,
+        survey data from 2021–2022); UNICEF, 2019.
+        These statistics come from different surveys.
+
+    </p>
+
+</section>
+
+
+<!-- EXAMPLES -->
+
+<section class="examples" id="examples">
+
+    <h2 class="section-title">
+        What Can Cyberbullying Look Like? 💭
+    </h2>
+
+    <p class="subtitle">
+        Here are some examples to help you recognise it.
+    </p>
+
+    <div class="example">
+
+        <strong>Example 1: Hurtful comments 💔</strong>
+
+        <p>
+            Someone repeatedly writes mean comments about
+            another child's appearance or interests.
+        </p>
+
+    </div>
+
+    <div class="example">
+
+        <strong>Example 2: Online rumours 🗣️</strong>
+
+        <p>
+            Someone spreads untrue stories about a classmate
+            in a group chat.
+        </p>
+
+    </div>
+
+    <div class="example">
+
+        <strong>Example 3: Gaming bullying 🎮</strong>
+
+        <p>
+            A player repeatedly insults another child
+            or tries to make them feel unwelcome.
+        </p>
+
+    </div>
+
+    <div class="example">
+
+        <strong>Example 4: Sharing private information 🔒</strong>
+
+        <p>
+            Someone shares another person's private messages
+            without permission.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY TIPS -->
+
+<section class="tips" id="tips">
+
+    <h2 class="section-title">
+        How Can You Stay Safe? 🛡️
+    </h2>
+
+    <p class="subtitle">
+        Remember these six important steps!
+    </p>
+
+    <div class="cards">
+
+        <div class="tip">
+
+            <h3>1. 💬 Tell Someone</h3>
+
+            <p>
+                Speak to a trusted adult, parent, teacher
+                or school counsellor.
+            </p>
+
+        </div>
+
+        <div class="tip">
+
+            <h3>2. 🚫 Don't Respond</h3>
+
+            <p>
+                You do not need to reply to hurtful
+                messages or argue with the bully.
+            </p>
+
+        </div>
+
+        <div class="tip">
+
+            <h3>3. 📸 Keep Evidence</h3>
+
+            <p>
+                Ask a trusted adult to help save evidence
+                of the bullying.
+            </p>
+
+        </div>
+
+        <div class="tip">
+
+            <h3>4. 🔒 Protect Your Privacy</h3>
+
+            <p>
+                Keep passwords and personal information private.
+                Check your privacy settings with an adult.
+            </p>
+
+        </div>
+
+        <div class="tip">
+
+            <h3>5. 🚷 Block and Report</h3>
+
+            <p>
+                Ask an adult to help you block the person
+                and report harmful behaviour.
+            </p>
+
+        </div>
+
+        <div class="tip">
+
+            <h3>6. 💗 Be Kind</h3>
+
+            <p>
+                Think before you type. Treat others online
+                the way you want to be treated.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENCOURAGING WORDS -->
+
+<section class="kindness">
+
+    <h2>
+        💗 A MESSAGE JUST FOR YOU 💗
+    </h2>
+
+    <p>
+        You are important. Your feelings matter.
+        You deserve kindness, respect and happiness.
+    </p>
+
+    <p>
+        Being bullied is NEVER your fault.
+        You are not alone, and asking for help is
+        a brave thing to do!
+    </p>
+
+    <h2 style="margin-top:25px;">
+
+        ✨ BE KIND. BE BRAVE. BE YOU! ✨
+
+    </h2>
+
+</section>
+
+
+<!-- SHARE YOUR STORY -->
+
+<section class="share" id="share">
+
+    <h2 class="section-title">
+        Your Voice Matters! 📝
+    </h2>
+
+    <p class="subtitle">
+
+        Everyone deserves to be heard.
+        If something has happened to you online,
+        you can use this space to express your feelings.
+
+    </p>
+
+    <div class="form-box">
+
+        <h2 style="color:#7454c8; text-align:center;">
+
+            💌 Share Your Story
+
+        </h2>
+
+        <p style="text-align:center;">
+
+            You can write about something you experienced,
+            something you witnessed, or how you feel.
+
+        </p>
+
+        <form id="storyForm">
+
+            <label for="experience">
+
+                What would you like to share?
+
+            </label>
+
+            <select id="experience" required>
+
+                <option value="">
+                    Choose one...
+                </option>
+
+                <option>
+                    I experienced cyberbullying
+                </option>
+
+                <option>
+                    I saw someone being bullied
+                </option>
+
+                <option>
+                    I want to share how I feel
+                </option>
+
+                <option>
+                    I want to share a positive message
+                </option>
+
+            </select>
+
+
+            <label for="story">
+
+                Write your experience here:
+
+            </label>
+
+            <textarea
+                id="story"
+                placeholder="You can express your feelings here. Take your time..."
+                required>
+            </textarea>
+
+
+            <button type="submit">
+
+                Send My Message 💜
+
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+
+        <div class="privacy">
+
+            🔒 <strong>Your safety matters!</strong>
+
+            Your message will be prepared in an email
+            addressed to CyberShield. It will only be sent
+            when you press Send in your email application.
+
+            Do not include your name, address, school,
+            phone number, passwords or other identifying
+            information.
+
+            If you are experiencing bullying, please
+            also speak to a trusted adult who can help you.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>
+        🛡️ CyberShield
+    </h2>
+
+    <h3>
+        Together We Can Stop Cyberbullying!
+    </h3>
+
+    <p>
+        Remember: Kindness costs nothing,
+        but it can mean everything. 💗
+    </p>
+
+    <p style="font-size:12px; margin-top:15px;">
+
+        Learn more:
+
+        <a
+            href="https://www.unicef.org/end-violence/how-to-stop-cyberbullying"
+            target="_blank"
+            rel="noopener noreferrer">
+            UNICEF
+        </a>
+
+        |
+
+        <a
+            href="https://www.who.int/europe/news/item/27-03-2024-one-in-six-school-aged-children-experiences-cyberbullying--finds-new-who-europe-study"
+            target="_blank"
+            rel="noopener noreferrer">
+            WHO
+        </a>
+
+    </p>
+
+    <p style="margin-top:15px;">
+        © 2026 CyberShield
+    </p>
+
+</footer>
+
+
+<!-- EMAIL FUNCTION -->
+
+<script>
+
+document.getElementById("storyForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const experience =
+            document.getElementById("experience").value;
+
+        const story =
+            document.getElementById("story").value.trim();
+
+        if (!experience || !story) {
+
+            document.getElementById("message").textContent =
+                "Please complete both sections first.";
+
+            return;
+        }
+
+        const recipient =
+            "cybershield1862@gmail.com";
+
+        const subject = encodeURIComponent(
+            "CyberShield - A Child's Message"
+        );
+
+        const body = encodeURIComponent(
+            "New CyberShield Message\n\n" +
+            "Category: " + experience +
+            "\n\nMessage:\n" + story
+        );
+
+        const emailLink =
+            "mailto:" + recipient +
+            "?subject=" + subject +
+            "&body=" + body;
+
+        document.getElementById("message").textContent =
+            "💜 Your email is ready. Please check it and press Send!";
+
+        window.location.href = emailLink;
+
+    }
+);
+
+</script>
+
+</body>
+</html>
